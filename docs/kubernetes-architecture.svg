@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2000 1070" width="2000" height="1070" font-family="'Segoe Print', 'Comic Sans MS', 'Bradley Hand', 'Segoe UI', cursive">
+  <defs>
+    <style>
+      .k8s { fill: #7aa7ff; font-size: 30px; }
+      .name { fill: #3fb950; font-size: 17px; }
+      .cip { fill: #f0883e; font-size: 15px; }
+      .w { fill: #e6edf3; font-size: 15px; }
+      .ws { fill: #c9d1d9; font-size: 13px; }
+      .g { fill: #8b949e; font-size: 12px; }
+      .exb { fill: #1b1610; stroke: #f0883e; stroke-width: 1.6; }
+      .green { stroke: #3fb950; stroke-width: 2; fill: none; marker-end: url(#ag); }
+      .pink { stroke: #f47067; stroke-width: 2; fill: none; marker-end: url(#ar); }
+      .purple { stroke: #bc8cff; stroke-width: 2; fill: none; marker-end: url(#ap); }
+      .orange { stroke: #f0883e; stroke-width: 2; fill: none; marker-end: url(#ao); }
+      .db { stroke: #4f9bd9; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; marker-end: url(#ab); }
+      .otel { stroke: #39c5cf; stroke-width: 1.8; fill: none; stroke-dasharray: 3 4; marker-end: url(#at); }
+      .dot { stroke: #3fb950; stroke-width: 1.4; stroke-dasharray: 2 4; fill: none; }
+    </style>
+    <marker id="ag" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3fb950"/></marker>
+    <marker id="ar" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#f47067"/></marker>
+    <marker id="ap" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#bc8cff"/></marker>
+    <marker id="ao" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#f0883e"/></marker>
+    <marker id="at" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#39c5cf"/></marker>
+    <marker id="ab" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4f9bd9"/></marker>
+
+    <!-- Service (svc) ikonu: 50x50 -->
+    <symbol id="svc" viewBox="0 0 50 50">
+      <polygon points="25,1 44,10 49,30 36,47 14,47 1,30 6,10" fill="#5b8def" stroke="#c7d8ff" stroke-width="1.5"/>
+      <rect x="20" y="10" width="10" height="7" fill="#0d1117"/>
+      <path d="M25 17 V22 M13 22 H37 M13 22 V26 M25 22 V26 M37 22 V26" stroke="#0d1117" stroke-width="2" fill="none"/>
+      <rect x="9" y="26" width="8" height="6" fill="#0d1117"/>
+      <rect x="21" y="26" width="8" height="6" fill="#0d1117"/>
+      <rect x="33" y="26" width="8" height="6" fill="#0d1117"/>
+      <text x="25" y="42" text-anchor="middle" font-size="8" fill="#0d1117" font-family="Segoe UI, Arial, sans-serif" font-weight="700">svc</text>
+    </symbol>
+    <!-- Pod ikonu: 44x44 -->
+    <symbol id="pod" viewBox="0 0 44 44">
+      <polygon points="22,1 40,10 43,28 31,42 13,42 1,28 4,10" fill="#5b8def" stroke="#c7d8ff" stroke-width="1.5"/>
+      <path d="M14 14 L22 10 L30 14 L30 24 L22 28 L14 24 Z M14 14 L22 18 L30 14 M22 18 V28" fill="#4a78d6" stroke="#0d1117" stroke-width="1.6"/>
+      <text x="22" y="37" text-anchor="middle" font-size="7" fill="#0d1117" font-family="Segoe UI, Arial, sans-serif" font-weight="700">pod</text>
+    </symbol>
+    <!-- RabbitMQ node: 40x40 -->
+    <symbol id="rnode" viewBox="0 0 40 40">
+      <polygon points="20,1 36,10 39,26 28,38 12,38 1,26 4,10" fill="#ff6600" stroke="#ffc299" stroke-width="1.5"/>
+      <path d="M12 12 H17 V19 H23 V12 H28 V29 H12 Z" fill="#0d1117"/>
+      <rect x="21" y="22" width="4" height="4" fill="#ff6600"/>
+    </symbol>
+    <!-- Quorum kuyruk: 70x30 -->
+    <symbol id="q" viewBox="0 0 70 30">
+      <rect x="1" y="1" width="68" height="28" rx="9" fill="#0d1117" stroke="#e6edf3" stroke-width="1.5"/>
+      <path d="M20 7 V23 M30 7 V23 M40 7 V23 M50 7 V23" stroke="#e6edf3" stroke-width="2"/>
+    </symbol>
+    <!-- Stream: 70x30 -->
+    <symbol id="st" viewBox="0 0 70 30">
+      <rect x="1" y="1" width="68" height="28" rx="5" fill="#241a3a" stroke="#bc8cff" stroke-width="1.5"/>
+      <rect x="8" y="7" width="9" height="16" fill="#bc8cff"/>
+      <rect x="21" y="7" width="9" height="16" fill="#bc8cff"/>
+      <rect x="34" y="7" width="9" height="16" fill="#bc8cff"/>
+      <rect x="47" y="7" width="9" height="16" fill="#bc8cff" fill-opacity=".45"/>
+      <path d="M59 15 H66" stroke="#bc8cff" stroke-width="2"/>
+    </symbol>
+    <!-- Veritabanı: 30x36 -->
+    <symbol id="cyl" viewBox="0 0 30 36">
+      <path d="M2 6 V30 A13 5 0 0 0 28 30 V6" fill="#0f2233" stroke="#4f9bd9" stroke-width="1.6"/>
+      <ellipse cx="15" cy="6" rx="13" ry="5" fill="#16314a" stroke="#4f9bd9" stroke-width="1.6"/>
+      <path d="M2 14 A13 5 0 0 0 28 14 M2 22 A13 5 0 0 0 28 22" fill="none" stroke="#4f9bd9" stroke-width="1"/>
+    </symbol>
+    <!-- Kubernetes logosu: 50x50 -->
+    <symbol id="k8s" viewBox="0 0 50 50">
+      <polygon points="25,1 44,10 49,30 36,47 14,47 1,30 6,10" fill="#326ce5" stroke="#c7d8ff" stroke-width="1.5"/>
+      <circle cx="25" cy="26" r="11" fill="none" stroke="#fff" stroke-width="2.2"/>
+      <circle cx="25" cy="26" r="3" fill="#fff"/>
+      <path d="M25 9 V23 M25 29 V43 M10 20 L22 25 M28 27 L40 32 M10 33 L22 27 M28 25 L40 20" stroke="#fff" stroke-width="2"/>
+    </symbol>
+  </defs>
+
+  <rect width="2000" height="1070" fill="#111111"/>
+
+  <!-- ========== İstemciler ========== -->
+  <g stroke="#d0d0d0" stroke-width="2" fill="none">
+    <rect x="72" y="250" width="110" height="72" rx="5"/>
+    <rect x="80" y="258" width="94" height="56" rx="2" stroke-width="1"/>
+    <path d="M55 332 H200 L188 344 H67 Z"/>
+    <rect x="95" y="440" width="64" height="120" rx="3"/>
+    <path d="M107 458 H147"/><circle cx="127" cy="485" r="6"/>
+    <path d="M107 520 H147 M107 532 H147 M107 544 H147"/>
+    <circle cx="127" cy="665" r="24"/>
+    <path d="M80 765 Q80 705 127 705 Q174 705 174 765"/>
+  </g>
+  <path d="M205 300 L328 488" class="green"/>
+  <path d="M175 500 L326 518" class="green"/>
+  <path d="M180 700 L330 550" class="green"/>
+  <text x="168" y="402" class="ws" transform="rotate(56 168 402)">localhost:5100</text>
+
+  <!-- ========== Kubernetes cluster ========== -->
+  <use xlink:href="#k8s" href="#k8s" x="352" y="52" width="54" height="54"/>
+  <text x="418" y="92" class="k8s">Kubernetes Cluster</text>
+  <text x="730" y="92" class="g">kind · rabbitmq-shop · namespace shop</text>
+  <rect x="360" y="118" width="1622" height="916" rx="22" fill="none" stroke="#f0883e" stroke-width="2.2"/>
+
+  <!-- Load balancer (NodePort) -->
+  <circle cx="380" cy="520" r="50" fill="#3a76b4" stroke="#9cc3ea" stroke-width="2"/>
+  <g fill="#0d1117">
+    <rect x="352" y="505" width="18" height="30"/>
+    <path d="M370 520 L398 498 M370 520 L398 520 M370 520 L398 542" stroke="#0d1117" stroke-width="4"/>
+    <rect x="398" y="490" width="12" height="12"/><rect x="398" y="514" width="12" height="12"/><rect x="398" y="536" width="12" height="12"/>
+  </g>
+  <text x="345" y="452" class="k8s" font-size="21">Load Balancer</text>
+  <text x="380" y="602" text-anchor="middle" class="cip">NodePort 30100</text>
+
+  <!-- NGINX Gateway Fabric -->
+  <path d="M432 520 H486" class="green"/>
+  <rect x="490" y="488" width="66" height="64" rx="4" fill="#f778ba" stroke="#ffd0e6" stroke-width="2"/>
+  <path d="M500 496 V544 M546 496 V544 M500 496 L514 504 V536 L500 544 M546 496 L532 504 V536 L546 544" stroke="#0d1117" stroke-width="2" fill="none"/>
+  <path d="M518 520 H528 M520 514 L516 520 L520 526 M526 514 L530 520 L526 526" stroke="#0d1117" stroke-width="1.6" fill="none"/>
+  <text x="523" y="578" text-anchor="middle" class="w">NGINX Gateway</text>
+  <text x="523" y="597" text-anchor="middle" class="g">HTTPRoute /orders</text>
+
+  <!-- Order -->
+  <path d="M556 520 H612" class="green"/>
+  <text x="640" y="478" text-anchor="middle" class="cip">ClusterIP</text>
+  <use xlink:href="#svc" href="#svc" x="615" y="495" width="50" height="50"/>
+  <path d="M665 515 L708 486 M665 525 L708 556" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="708" y="458" width="44" height="44"/>
+  <use xlink:href="#pod" href="#pod" x="708" y="538" width="44" height="44"/>
+  <text x="655" y="598" text-anchor="middle" class="name">Order ×2</text>
+  <text x="655" y="620" text-anchor="middle" class="g">API · Saga · Quartz</text>
+
+  <!-- Order → orderdb -->
+  <path d="M640 495 V142 H1802 V286 H1818" class="db"/>
+
+  <!-- ========== RabbitMQ cluster ========== -->
+  <rect x="890" y="160" width="498" height="852" rx="16" fill="none" stroke="#ff6600" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <use xlink:href="#svc" href="#svc" x="906" y="176" width="44" height="44"/>
+  <text x="962" y="196" fill="#ff6600" font-size="19">RabbitMQ Cluster</text>
+  <text x="962" y="216" class="g">svc: shop-rabbitmq</text>
+  <use xlink:href="#rnode" href="#rnode" x="1210" y="176" width="40" height="40"/>
+  <use xlink:href="#rnode" href="#rnode" x="1268" y="176" width="40" height="40"/>
+  <use xlink:href="#rnode" href="#rnode" x="1326" y="176" width="40" height="40"/>
+  <path d="M1250 196 H1268 M1308 196 H1326" stroke="#ff6600" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="1288" y="232" text-anchor="middle" class="g">server-0 · 1 · 2</text>
+
+  <text x="1030" y="256" text-anchor="middle" class="g">exchange</text>
+  <text x="1205" y="256" text-anchor="middle" class="g">quorum queue</text>
+
+  <!-- quartz -->
+  <path d="M745 458 V290 H946" class="orange"/>
+  <rect x="950" y="272" width="160" height="36" rx="8" class="exb"/>
+  <text x="1030" y="296" text-anchor="middle" class="ws">quartz</text>
+  <path d="M1110 290 H1166" class="orange"/>
+  <use xlink:href="#q" href="#q" x="1170" y="275" width="70" height="30"/>
+  <path d="M1205 305 V320 H772 V460" class="orange" stroke-dasharray="6 4"/>
+
+  <!-- Komutlar: Order → bus → exchange → queue → servis -->
+  <path d="M752 480 H925 V610" stroke="#3fb950" stroke-width="2" fill="none"/>
+  <path d="M925 350 H946" class="green"/>
+  <path d="M925 415 H946" class="green"/>
+  <path d="M925 480 H946" class="green"/>
+  <path d="M925 545 H946" class="green"/>
+  <path d="M925 610 H946" class="green"/>
+
+  <rect x="950" y="332" width="160" height="36" rx="8" class="exb"/><text x="1030" y="356" text-anchor="middle" class="ws">stock-commands</text>
+  <rect x="950" y="397" width="160" height="36" rx="8" class="exb"/><text x="1030" y="421" text-anchor="middle" class="ws">payment-commands</text>
+  <rect x="950" y="462" width="160" height="36" rx="8" class="exb"/><text x="1030" y="486" text-anchor="middle" class="ws">invoice-commands</text>
+  <rect x="950" y="527" width="160" height="36" rx="8" class="exb"/><text x="1030" y="551" text-anchor="middle" class="ws">shipping-commands</text>
+  <rect x="950" y="592" width="160" height="36" rx="8" class="exb"/><text x="1030" y="616" text-anchor="middle" class="ws">support-commands</text>
+
+  <path d="M1110 350 H1166" class="green"/><use xlink:href="#q" href="#q" x="1170" y="335" width="70" height="30"/>
+  <path d="M1110 415 H1166" class="green"/><use xlink:href="#q" href="#q" x="1170" y="400" width="70" height="30"/>
+  <path d="M1110 480 H1166" class="green"/><use xlink:href="#q" href="#q" x="1170" y="465" width="70" height="30"/>
+  <path d="M1110 545 H1166" class="green"/><use xlink:href="#q" href="#q" x="1170" y="530" width="70" height="30"/>
+  <path d="M1110 610 H1166" class="green"/><use xlink:href="#q" href="#q" x="1170" y="595" width="70" height="30"/>
+
+  <path d="M1240 344 H1443" class="green"/>
+  <path d="M1240 409 H1443" class="green"/>
+  <path d="M1240 474 H1443" class="green"/>
+  <path d="M1240 539 H1443" class="green"/>
+  <path d="M1240 604 H1443" class="green"/>
+
+  <!-- Olaylar: servisler → Shop.Contracts:<Olay> → order-saga → Order -->
+  <path d="M1445 360 H1410 M1445 425 H1410 M1445 490 H1410 M1445 555 H1410" stroke="#f47067" stroke-width="2" fill="none"/>
+  <path d="M1410 360 V715 H1334" class="pink"/>
+  <rect x="1150" y="697" width="180" height="36" rx="8" class="exb"/>
+  <text x="1240" y="721" text-anchor="middle" class="ws">Shop.Contracts:&lt;Olay&gt;</text>
+  <path d="M1150 715 H1044" class="pink"/>
+  <use xlink:href="#q" href="#q" x="970" y="700" width="70" height="30"/>
+  <text x="1005" y="752" text-anchor="middle" class="ws">order-saga</text>
+  <path d="M970 715 H820 Q790 715 770 584" class="pink"/>
+  <path d="M752 572 Q800 770 1160 735" class="pink" stroke-dasharray="6 4"/>
+
+  <!-- Super stream -->
+  <path d="M1240 733 V779" class="purple"/>
+  <rect x="1150" y="783" width="180" height="36" rx="8" fill="#241a3a" stroke="#bc8cff" stroke-width="1.6"/>
+  <text x="1240" y="807" text-anchor="middle" class="ws">IOrderEvent</text>
+  <path d="M1150 805 Q1040 805 1035 891" class="purple"/>
+  <rect x="950" y="895" width="170" height="44" rx="8" class="exb"/>
+  <text x="1035" y="914" text-anchor="middle" class="ws">order-events</text>
+  <text x="1035" y="931" text-anchor="middle" class="g">super stream</text>
+  <path d="M1120 905 L1166 862" class="purple"/>
+  <path d="M1120 917 H1166" class="purple"/>
+  <path d="M1120 929 L1166 972" class="purple"/>
+  <use xlink:href="#st" href="#st" x="1170" y="845" width="70" height="30"/><text x="1248" y="866" class="ws">order-events-0</text>
+  <use xlink:href="#st" href="#st" x="1170" y="902" width="70" height="30"/><text x="1248" y="923" class="ws">order-events-1</text>
+  <use xlink:href="#st" href="#st" x="1170" y="959" width="70" height="30"/><text x="1248" y="980" class="ws">order-events-2</text>
+  <path d="M1366 862 L1443 905" class="purple"/>
+  <path d="M1366 918 H1443" class="purple"/>
+  <path d="M1366 975 L1443 932" class="purple"/>
+
+  <!-- ========== Servisler (svc + pod'lar) ========== -->
+  <text x="1470" y="306" text-anchor="middle" class="cip">ClusterIP</text>
+
+  <use xlink:href="#svc" href="#svc" x="1445" y="327" width="50" height="50"/>
+  <path d="M1495 352 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="330" width="44" height="44"/>
+  <use xlink:href="#pod" href="#pod" x="1568" y="330" width="44" height="44"/>
+  <text x="1672" y="358" class="name">Stock ×2</text>
+
+  <use xlink:href="#svc" href="#svc" x="1445" y="392" width="50" height="50"/>
+  <path d="M1495 417 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="395" width="44" height="44"/>
+  <text x="1672" y="423" class="name">Payment ×1</text>
+
+  <use xlink:href="#svc" href="#svc" x="1445" y="457" width="50" height="50"/>
+  <path d="M1495 482 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="460" width="44" height="44"/>
+  <text x="1672" y="488" class="name">Invoice ×1</text>
+
+  <use xlink:href="#svc" href="#svc" x="1445" y="522" width="50" height="50"/>
+  <path d="M1495 547 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="525" width="44" height="44"/>
+  <text x="1672" y="553" class="name">Shipping ×1</text>
+
+  <use xlink:href="#svc" href="#svc" x="1445" y="587" width="50" height="50"/>
+  <path d="M1495 612 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="590" width="44" height="44"/>
+  <text x="1672" y="618" class="name">Support ×1</text>
+
+  <text x="1470" y="878" text-anchor="middle" class="cip">ClusterIP</text>
+  <use xlink:href="#svc" href="#svc" x="1445" y="893" width="50" height="50"/>
+  <path d="M1495 918 H1520" class="dot"/>
+  <use xlink:href="#pod" href="#pod" x="1520" y="896" width="44" height="44"/>
+  <use xlink:href="#pod" href="#pod" x="1568" y="896" width="44" height="44"/>
+  <use xlink:href="#pod" href="#pod" x="1616" y="896" width="44" height="44"/>
+  <text x="1672" y="924" class="name">Tracking ×3</text>
+
+  <!-- Servis → veritabanı -->
+  <path d="M1772 352 H1814" class="db"/>
+  <path d="M1772 417 H1814" class="db"/>
+  <path d="M1772 482 H1814" class="db"/>
+  <path d="M1772 547 H1814" class="db"/>
+  <path d="M1772 612 H1814" class="db"/>
+  <path d="M1772 918 H1814" class="db"/>
+
+  <!-- ========== PostgreSQL ========== -->
+  <rect x="1800" y="160" width="166" height="852" rx="16" fill="none" stroke="#4f9bd9" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <use xlink:href="#svc" href="#svc" x="1818" y="176" width="44" height="44"/>
+  <!-- fil -->
+  <g fill="none" stroke="#4f9bd9" stroke-width="2">
+    <path d="M1880 214 Q1872 178 1902 174 Q1938 172 1942 200 Q1944 222 1930 226 L1932 246 M1912 226 L1912 246 M1902 186 Q1890 196 1896 214 Q1900 230 1892 246"/>
+    <circle cx="1925" cy="190" r="2" fill="#4f9bd9"/>
+  </g>
+  <text x="1883" y="266" text-anchor="middle" fill="#4f9bd9" font-size="16">PostgreSQL</text>
+
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="268" width="30" height="36"/><text x="1854" y="292" class="ws">orderdb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="334" width="30" height="36"/><text x="1854" y="358" class="ws">stockdb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="399" width="30" height="36"/><text x="1854" y="423" class="ws">paymentdb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="464" width="30" height="36"/><text x="1854" y="488" class="ws">invoicedb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="529" width="30" height="36"/><text x="1854" y="553" class="ws">shippingdb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="594" width="30" height="36"/><text x="1854" y="618" class="ws">supportdb</text>
+  <use xlink:href="#cyl" href="#cyl" x="1818" y="900" width="30" height="36"/><text x="1854" y="924" class="ws">trackingdb</text>
+
+  <!-- ========== Aspire Dashboard (telemetri, dev) ========== -->
+  <path d="M730 640 V842" class="otel"/>
+  <path d="M1470 943 V1022 H700 V936" class="otel"/>
+  <text x="740" y="760" fill="#39c5cf" font-size="13">OTLP</text>
+  <text x="740" y="778" class="g">tüm servisler</text>
+  <rect x="540" y="846" width="300" height="88" rx="12" fill="#0f2a2c" stroke="#39c5cf" stroke-width="1.8"/>
+  <rect x="556" y="864" width="46" height="36" rx="5" fill="none" stroke="#39c5cf" stroke-width="1.8"/>
+  <path d="M564 892 V884 M573 892 V876 M582 892 V880 M591 892 V870" stroke="#39c5cf" stroke-width="3"/>
+  <text x="614" y="880" class="w">Aspire Dashboard</text>
+  <text x="614" y="900" class="g">trace · metrik · log</text>
+  <text x="556" y="922" class="g">OTLP :18889 · UI :18888 (port-forward)</text>
+
+  <!-- db-init Job -->
+  <polygon points="1835,952 1849,959 1852,974 1843,986 1827,986 1818,974 1821,959" fill="#8b949e" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="1835" y="975" text-anchor="middle" font-size="8" fill="#0d1117" font-family="Segoe UI, Arial, sans-serif" font-weight="700">job</text>
+  <text x="1858" y="968" class="ws">db-init</text>
+  <text x="1858" y="986" class="g">DB'leri oluşturur</text>
+  <path d="M1835 950 V940" stroke="#4f9bd9" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+
+  <!-- ========== Gösterim ========== -->
+  <g transform="translate(40 840)">
+    <path d="M0 10 H44" class="green"/><text x="56" y="15" class="ws">komut (Send)</text>
+    <path d="M0 40 H44" class="pink"/><text x="56" y="45" class="ws">olay (Publish)</text>
+    <path d="M0 70 H44" class="purple"/><text x="56" y="75" class="ws">super stream</text>
+    <path d="M0 100 H44" class="orange"/><text x="56" y="105" class="ws">zamanlayıcı</text>
+    <path d="M0 130 H44" class="db"/><text x="56" y="135" class="ws">veritabanı</text>
+    <path d="M0 160 H44" class="otel"/><text x="56" y="165" class="ws">telemetri (OTLP)</text>
+    <rect x="180" y="0" width="44" height="22" rx="6" class="exb"/><text x="234" y="16" class="ws">exchange</text>
+    <use xlink:href="#q" href="#q" x="180" y="30" width="44" height="20"/><text x="234" y="45" class="ws">queue</text>
+    <use xlink:href="#st" href="#st" x="180" y="60" width="44" height="20"/><text x="234" y="75" class="ws">stream</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+# Order API, NGINX gateway üzerinden: localhost:5100 -> NodePort 30100 -> shop-gateway -> order (k8s/base/gateway.yaml)
+@order = http://localhost:5100
+
+### 1) Mutlu yol: Completed, fatura + takip numarası dolu
+# @name happy
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-1", "quantity": 1, "amount": 250 }
+
+###
+GET {{order}}/orders/{{happy.response.body.$.orderId}}
+
+### 2) Stok yetersiz: p-2'de yalnızca 5 adet var -> Cancelled, ödeme hiç çağrılmaz
+# @name noStock
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-2", "quantity": 50, "amount": 100 }
+
+###
+GET {{order}}/orders/{{noStock.response.body.$.orderId}}
+
+### 3) Ödeme reddi: amount >= 10000 -> Cancelled, stok geri bırakılır, destek kaydı
+# @name rejected
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-1", "quantity": 1, "amount": 15000 }
+
+###
+GET {{order}}/orders/{{rejected.response.body.$.orderId}}
+
+### 4) Ödeme timeout'u: 30 sn sonra Cancelled, stok geri bırakılır
+# @name paymentTimeout
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-1", "quantity": 1, "amount": 100, "testScenario": "PaymentTimeout" }
+
+###
+GET {{order}}/orders/{{paymentTimeout.response.body.$.orderId}}
+
+### 5) Zehirli mesaj: fatura 3 denemeden sonra invoice-commands_error'a düşer;
+###    2 dk sonra FulfillmentTimeout -> ödeme iade edilir, sipariş Cancelled
+# @name poison
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-1", "quantity": 1, "amount": 100, "testScenario": "InvoicePoison" }
+
+###
+GET {{order}}/orders/{{poison.response.body.$.orderId}}
+
+### 6) Node çökmesi: bu isteği art arda gönderirken order-saga liderinin olduğu RabbitMQ pod'unu silin
+# kubectl --context kind-rabbitmq-shop -n shop delete pod shop-rabbitmq-server-<N>
+POST {{order}}/orders
+Content-Type: application/json
+
+{ "productId": "p-1", "quantity": 1, "amount": 100 }

@@ -1,0 +1,354 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop-messaging
+data:
+  RabbitMq__AmqpNodes: shop-rabbitmq-server-0.shop-rabbitmq-nodes:5672,shop-rabbitmq-server-1.shop-rabbitmq-nodes:5672,shop-rabbitmq-server-2.shop-rabbitmq-nodes:5672
+  RabbitMq__StreamNodes: shop-rabbitmq-server-0.shop-rabbitmq-nodes:5552,shop-rabbitmq-server-1.shop-rabbitmq-nodes:5552,shop-rabbitmq-server-2.shop-rabbitmq-nodes:5552
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: order }
+  template:
+    metadata:
+      labels: { app: order }
+    spec:
+      containers:
+        - name: order
+          image: shop/order
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__orderdb
+              value: Host=$(PG_HOST);Database=orderdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order
+spec:
+  selector: { app: order }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: stock }
+  template:
+    metadata:
+      labels: { app: stock }
+    spec:
+      containers:
+        - name: stock
+          image: shop/stock
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__stockdb
+              value: Host=$(PG_HOST);Database=stockdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stock
+spec:
+  selector: { app: stock }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+# Payment (simülasyon)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: payment }
+  template:
+    metadata:
+      labels: { app: payment }
+    spec:
+      containers:
+        - name: payment
+          image: shop/payment
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__paymentdb
+              value: Host=$(PG_HOST);Database=paymentdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+spec:
+  selector: { app: payment }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: invoice }
+  template:
+    metadata:
+      labels: { app: invoice }
+    spec:
+      containers:
+        - name: invoice
+          image: shop/invoice
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__invoicedb
+              value: Host=$(PG_HOST);Database=invoicedb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoice
+spec:
+  selector: { app: invoice }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+# Shipping
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shipping }
+  template:
+    metadata:
+      labels: { app: shipping }
+    spec:
+      containers:
+        - name: shipping
+          image: shop/shipping
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__shippingdb
+              value: Host=$(PG_HOST);Database=shippingdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping
+spec:
+  selector: { app: shipping }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+# Support
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: support
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: support }
+  template:
+    metadata:
+      labels: { app: support }
+    spec:
+      containers:
+        - name: support
+          image: shop/support
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__supportdb
+              value: Host=$(PG_HOST);Database=supportdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: support
+spec:
+  selector: { app: support }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracking
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: tracking }
+  template:
+    metadata:
+      labels: { app: tracking }
+    spec:
+      containers:
+        - name: tracking
+          image: shop/tracking
+          envFrom:
+            - configMapRef: { name: shop-messaging }
+          env:
+            - name: RabbitMq__Username
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: username } }
+            - name: RabbitMq__Password
+              valueFrom: { secretKeyRef: { name: shop-rabbitmq-default-user, key: password } }
+            - name: PG_HOST
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: host } }
+            - name: PG_USER
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: username } }
+            - name: PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: shop-postgres, key: password } }
+            - name: ConnectionStrings__trackingdb
+              value: Host=$(PG_HOST);Database=trackingdb;Username=$(PG_USER);Password=$(PG_PASSWORD)
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracking
+spec:
+  selector: { app: tracking }
+  ports:
+    - { name: http, port: 80, targetPort: http }

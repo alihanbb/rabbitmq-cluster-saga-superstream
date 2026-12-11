@@ -1,0 +1,49 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop
+resources:
+  - ../../base
+  - postgres.yaml
+  - nodeports.yaml
+  - gateway-nodeport.yaml
+  - aspire-dashboard.yaml
+
+images:
+  - { name: shop/order, newName: docker.io/kozmozinovasyon/shop-order, newTag: dev }
+  - { name: shop/stock, newName: docker.io/kozmozinovasyon/shop-stock, newTag: dev }
+  - { name: shop/payment, newName: docker.io/kozmozinovasyon/shop-payment, newTag: dev }
+  - { name: shop/invoice, newName: docker.io/kozmozinovasyon/shop-invoice, newTag: dev }
+  - { name: shop/shipping, newName: docker.io/kozmozinovasyon/shop-shipping, newTag: dev }
+  - { name: shop/support, newName: docker.io/kozmozinovasyon/shop-support, newTag: dev }
+  - { name: shop/tracking, newName: docker.io/kozmozinovasyon/shop-tracking, newTag: dev }
+
+secretGenerator:
+  - name: shop-postgres
+    literals:
+      - host=postgres
+      - username=postgres
+      - password=shop-dev
+    options:
+      disableNameSuffixHash: true
+
+patches:
+  - target: { kind: Deployment, name: order|stock|payment|invoice|shipping|support|tracking }
+    patch: |
+      # "dev" etiketi her dağıtımda değişir: pod her açılışta Docker Hub'dan güncel imajı çeksin
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
+      # Telemetri Aspire Dashboard'a gider (aspire-dashboard.yaml); servis adı pod'un "app" etiketinden gelir.
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://aspire-dashboard:18889" }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: OTEL_SERVICE_NAME, valueFrom: { fieldRef: { fieldPath: "metadata.labels['app']" } } }
+  # Gateway'in NGINX Service'i NodePort olsun (gateway-nodeport.yaml)
+  - target: { kind: Gateway, name: shop-gateway }
+    patch: |
+      - op: add
+        path: /spec/infrastructure
+        value:
+          parametersRef: { group: gateway.nginx.org, kind: NginxProxy, name: shop-gateway-proxy }

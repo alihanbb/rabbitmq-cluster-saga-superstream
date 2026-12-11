@@ -1,0 +1,11 @@
+#   http://localhost:5100   -> shop-gateway (NGINX) -> Order API  (gateway-nodeport.yaml)
+#   http://localhost:15672  -> RabbitMQ Management UI
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-management-nodeport
+spec:
+  type: NodePort
+  selector: { app.kubernetes.io/name: shop-rabbitmq }
+  ports:
+    - { port: 15672, targetPort: 15672, nodePort: 31672 }

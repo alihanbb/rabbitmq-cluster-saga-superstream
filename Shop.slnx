@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shop.Contracts/Shop.Contracts.csproj" />
+    <Project Path="src/Shop.Infrastructure/Shop.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/Shop.Invoice/Shop.Invoice.csproj" />
+    <Project Path="src/Services/Shop.Order/Shop.Order.csproj" />
+    <Project Path="src/Services/Shop.Payment/Shop.Payment.csproj" />
+    <Project Path="src/Services/Shop.Shipping/Shop.Shipping.csproj" />
+    <Project Path="src/Services/Shop.Stock/Shop.Stock.csproj" />
+    <Project Path="src/Services/Shop.Support/Shop.Support.csproj" />
+    <Project Path="src/Services/Shop.Tracking/Shop.Tracking.csproj" />
+  </Folder>
+  <Folder Name="/http/">
+    <File Path="http/orders.http" />
+  </Folder>
+</Solution>

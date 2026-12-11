@@ -1,0 +1,39 @@
+# 3 node RabbitMQ cluster: RabbitMQ Cluster Operator yönetir.
+# Operator; StatefulSet'i, node keşfini (k8s peer discovery), Erlang cookie'yi ve
+# "shop-rabbitmq-default-user" Secret'ını (username/password) kendisi oluşturur.
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: shop-rabbitmq
+spec:
+  replicas: 3
+  image: rabbitmq:4.4-management
+  persistence:
+    storage: 2Gi
+  resources:
+    requests: { cpu: 250m, memory: 1Gi }
+    limits: { memory: 1Gi }
+  rabbitmq:
+    additionalPlugins:
+      - rabbitmq_stream
+      - rabbitmq_stream_management
+    additionalConfig: 
+      default_queue_type = quorum
+  # Her node ayrı bir Kubernetes node'unda: bir makine düşerse 3'te 2 çoğunluk korunur.
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: shop-rabbitmq
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: shop-rabbitmq
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shop-rabbitmq

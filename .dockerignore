@@ -1,0 +1,8 @@
+# Host'ta üretilen derleme çıktıları imaja girmesin (Windows yolları restore'u bozar)
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+k8s/
+http/
+*.ps1

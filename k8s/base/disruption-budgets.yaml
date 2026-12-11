@@ -1,0 +1,26 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: order
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: order }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stock
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: stock }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tracking
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: tracking }
